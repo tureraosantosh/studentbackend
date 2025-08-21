@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Promise - Simple Notes & Example</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; }
+    h1 { color: #2c3e50; }
+    .section { background: #fff; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 8px #0001; }
+    pre { background: #f4f4f4; padding: 1rem; border-radius: 6px; }
+    .mermaid { background: #fff; border-radius: 6px; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Promise - Simple Notes & Example</h1>
+
+  <div class="section">
+    <h2>What is a Promise?</h2>
+    <ul>
+      <li>A <b>Promise</b> is a JavaScript object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value.</li>
+      <li>Promises help you write cleaner asynchronous code and handle success or error in a structured way.</li>
+      <li>They are especially useful for operations like API calls, timers, or reading files.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Promise States</h2>
+    <ul>
+      <li><b>Pending</b>: Initial state, neither fulfilled nor rejected.</li>
+      <li><b>Fulfilled</b>: The operation completed successfully (resolved).</li>
+      <li><b>Rejected</b>: The operation failed (rejected).</li>
+    </ul>
+    <div class="mermaid">
+      graph TD;
+        A["Pending"] -->|resolve| B["Fulfilled"]
+        A -->|reject| C["Rejected"]
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Simple Promise Example</h2>
+    <pre><code>// Create a Promise
+const myPromise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    const success = true; // Change to false to see rejection
+    if (success) {
+      resolve("Task completed successfully!");
+    } else {
+      reject("Task failed.");
+    }
+  }, 1000);
+});
+
+// Use the Promise
+myPromise
+  .then(result => {
+    console.log("Resolved:", result);
+  })
+  .catch(error => {
+    console.log("Rejected:", error);
+  });
+</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>How it Works</h2>
+    <ol>
+      <li>The Promise starts in the <b>Pending</b> state.</li>
+      <li>If the asynchronous task is successful, <code>resolve()</code> is called and the Promise becomes <b>Fulfilled</b>.</li>
+      <li>If the task fails, <code>reject()</code> is called and the Promise becomes <b>Rejected</b>.</li>
+      <li>You handle the result with <code>.then()</code> (for success) and <code>.catch()</code> (for errors).</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>JavaScript Event Loop</h2>
+    <ul>
+      <li><b>Call Stack:</b> Where JavaScript executes code, one frame at a time.</li>
+      <li><b>Web APIs:</b> Browser-provided features (timers, DOM events, AJAX/fetch) that run asynchronously.</li>
+      <li><b>Callback Queue (Task Queue):</b> Holds callbacks from Web APIs, waiting to be executed.</li>
+      <li><b>Event Loop:</b> Constantly checks if the Call Stack is empty. If so, it moves the first callback from the Callback Queue to the Call Stack for execution.</li>
+    </ul>
+    <div class="mermaid">
+      graph TD
+        User["User (click, timer, fetch)"] --> WebAPIs["Web APIs"]
+        WebAPIs -->|Async callback| CallbackQueue["Callback Queue"]
+        CallbackQueue -- If Call Stack is empty --> CallStack["Call Stack"]
+        CallStack <--> EventLoop["Event Loop"]
+        EventLoop --> CallbackQueue
+    </div>
+    <ol>
+      <li>Code runs in the <b>Call Stack</b>.</li>
+      <li>When an async operation (like <code>setTimeout</code> or <code>fetch</code>) is called, it’s handled by <b>Web APIs</b>.</li>
+      <li>Once the async operation finishes, its callback is pushed to the <b>Callback Queue</b>.</li>
+      <li>The <b>Event Loop</b> checks if the <b>Call Stack</b> is empty. If yes, it moves the callback from the <b>Callback Queue</b> to the <b>Call Stack</b>.</li>
+      <li>The callback runs, and the process repeats.</li>
+    </ol>
+  </div>
+
+  <script type="module">
+    // This script is only for demonstration and is not required for Mermaid rendering
+    // Example: Run the Promise in the browser console to see the output
+  </script>
+</body>
+</html> 
